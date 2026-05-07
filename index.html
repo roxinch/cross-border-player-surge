@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Border Player Surge · Strike Team Lead · Roxin Chang</title>
+<meta name="description" content="Case study of leading a multi-office strike team through a 3M-user cross-border player migration event. Sustained 75%+ service level under three months of peak operational pressure.">
+<meta property="og:title" content="Cross-Border Player Surge — Strike Team Case Study by Roxin Chang">
+<meta property="og:description" content="Leading a multi-office strike team through 3M users migrating across regional servers in 3 months. 75%+ sustained SLA. Five-pillar response across Taipei, Korea, and HQ leadership.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://roxinch.github.io/cross-border-player-surge/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cross-Border Player Surge case study cover — 3M+ users, 75%+ sustained service level, zero major outages, multi-office coordination.">
+<meta property="og:url" content="https://roxinch.github.io/cross-border-player-surge/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cross-Border Player Surge — Strike Team Case Study by Roxin Chang">
+<meta name="twitter:description" content="Leading a multi-office strike team through 3M users migrating across regional servers in 3 months. 75%+ sustained SLA.">
+<meta name="twitter:image" content="https://roxinch.github.io/cross-border-player-surge/og-image.png">
+<meta name="author" content="Roxin Chang">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f5f1ec;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #7a7a7a;
+    --accent: #d97757;
+    --accent-soft: #fde8df;
+    --accent-deep: #b85a3a;
+    --line: #e8e4de;
+    --max: 920px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(180%) blur(12px);
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .topbar .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .topbar .brand span { color: var(--ink-mute); font-weight: 400; }
+  .topbar .links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 18px;
+    transition: color 0.2s;
+  }
+  .topbar .links a:hover { color: var(--accent); }
+
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    font-size: clamp(18px, 2.4vw, 22px);
+    color: var(--ink-soft);
+    line-height: 1.45;
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 20px 28px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  .meta-item .label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 4px; font-weight: 600;
+  }
+  .meta-item .value { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block; padding: 6px 12px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 6px; font-size: 13px; color: var(--ink-soft); font-weight: 500;
+  }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    letter-spacing: -0.015em; font-weight: 700; margin-bottom: 8px;
+  }
+  h2 .num { color: var(--accent); font-weight: 600; margin-right: 12px; font-feature-settings: "tnum"; }
+  .lede { font-size: 17px; color: var(--ink-soft); margin-bottom: 32px; max-width: 720px; }
+  p { margin-bottom: 16px; color: var(--ink-soft); font-size: 16px; }
+  p strong { color: var(--ink); font-weight: 600; }
+
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+  }
+  .impact-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px 20px; text-align: center;
+  }
+  .impact-card .num {
+    display: block; font-size: clamp(28px, 3.6vw, 38px); font-weight: 700;
+    color: var(--accent-deep); line-height: 1; margin-bottom: 8px;
+    font-feature-settings: "tnum"; letter-spacing: -0.02em;
+  }
+  .impact-card .lab { font-size: 13px; color: var(--ink-mute); line-height: 1.4; }
+
+  .col-2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px;
+  }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .card .stat { color: var(--accent-deep); font-weight: 700; font-size: 14px; display: block; margin-bottom: 6px; }
+  .card p { font-size: 15px; margin-bottom: 0; }
+
+  /* Team org chart */
+  .org {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .org-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .org-row .label-col {
+    background: var(--accent);
+    color: white;
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .org-row .label-col strong { font-size: 14px; line-height: 1.3; }
+  .org-row .label-col .sub { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+  .org-row .desc-col {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 22px;
+  }
+  .org-row .desc-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--accent-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+  .org-row .desc-col p { font-size: 14px; margin-bottom: 0; line-height: 1.55; }
+  @media (max-width: 720px) {
+    .org-row { grid-template-columns: 1fr; }
+  }
+
+  /* Five-pillar */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .pillar .num {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--accent-deep);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pillar h3 { font-size: 16px; margin-bottom: 8px; font-weight: 700; }
+  .pillar p { font-size: 14px; margin: 0 0 8px; line-height: 1.5; }
+  .pillar ul { list-style: none; padding: 0; margin: 0; }
+  .pillar ul li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .pillar ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Cadence */
+  .cadence {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .beat {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .beat .when {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .beat strong { font-size: 14px; display: block; margin-bottom: 4px; color: var(--accent-deep); }
+  .beat p { font-size: 13px; margin: 0; color: var(--ink-soft); line-height: 1.5; }
+
+  ul.bullets { list-style: none; padding: 0; }
+  ul.bullets li {
+    position: relative; padding-left: 22px; margin-bottom: 10px;
+    color: var(--ink-soft); font-size: 16px;
+  }
+  ul.bullets li::before {
+    content: ""; position: absolute; left: 0; top: 10px;
+    width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+  }
+  ul.bullets li strong { color: var(--ink); font-weight: 600; }
+
+  .pull {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 24px;
+    margin: 24px 0;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  footer {
+    padding: 48px 0 56px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  footer h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+  footer p { font-size: 15px; }
+  footer a { color: var(--accent-deep); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  .foot-links { display: flex; justify-content: center; gap: 24px; margin-top: 16px; flex-wrap: wrap; }
+
+  .disclaimer {
+    font-size: 13px; color: var(--ink-mute); background: var(--surface-2);
+    border: 1px solid var(--line); padding: 16px 20px; border-radius: 10px;
+    margin-top: 32px; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container inner">
+    <div class="brand">Roxin Chang <span>· Case Study</span></div>
+    <div class="links">
+      <a href="#impact">Impact</a>
+      <a href="#challenge">Challenge</a>
+      <a href="#team">Team</a>
+      <a href="#response">Response</a>
+      <a href="#outcomes">Outcomes</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow">Featured Project · Nov 2022 – Apr 2023</span>
+    <h1>Cross-Border Player Surge: Strike Team Response</h1>
+    <p class="subtitle">Leading a multi-office strike team through six months of post-partnership-termination fallout — absorbing 3M+ players onto the global server cluster after the company's China licensing partnership ended, with Taipei as the front line of impact and 75%+ service level sustained throughout.</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="label">My Role</div>
+        <div class="value">Strike Team Lead<br>(Project Manager)</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Duration</div>
+        <div class="value">Nov 2022 – Apr 2023<br>(6-month engagement)</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Stakeholders</div>
+        <div class="value">3 offices: Taipei · Korea · HQ</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Industry</div>
+        <div class="value">Global Online Gaming · Live Operations</div>
+      </div>
+    </div>
+
+    <div class="badges">
+      <span class="badge">Live Operations</span>
+      <span class="badge">Crisis Response</span>
+      <span class="badge">Cross-Functional Coordination</span>
+      <span class="badge">SLA Governance</span>
+      <span class="badge">Capacity Planning</span>
+      <span class="badge">Community Management</span>
+      <span class="badge">Anti-Cheat</span>
+      <span class="badge">PR Alignment</span>
+    </div>
+  </div>
+</header>
+
+<section id="impact">
+  <div class="container">
+    <h2><span class="num">01</span>Impact at a Glance</h2>
+    <p class="lede">A surge event of this magnitude on a regional server is normally a multi-quarter capacity exercise. We had six months and one operational mandate: keep service level above 75%, with no major outages, while every team in three offices stayed in lockstep.</p>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="num">3M+</span>
+        <span class="lab">Players absorbed onto global &amp; Taipei-anchored servers</span>
+      </div>
+      <div class="impact-card">
+        <span class="num">75%+</span>
+        <span class="lab">Sustained service level under peak load</span>
+      </div>
+      <div class="impact-card">
+        <span class="num">0</span>
+        <span class="lab">Major service outages during the surge</span>
+      </div>
+      <div class="impact-card">
+        <span class="num">3</span>
+        <span class="lab">Offices coordinated in real-time<br>(Taipei · Korea · HQ)</span>
+      </div>
+      <div class="impact-card">
+        <span class="num">5</span>
+        <span class="lab">Parallel response pillars<br>(servers · players · community · cheat · PR)</span>
+      </div>
+      <div class="impact-card">
+        <span class="num">Daily</span>
+        <span class="lab">Cadence with TPE leadership; weekly with KR &amp; HQ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="challenge">
+  <div class="container">
+    <h2><span class="num">02</span>The Challenge</h2>
+    <p class="lede">Following the company's decision to end a long-standing China licensing partnership, our games became unavailable on local infrastructure in mainland China. Millions of players seeking continued access migrated overnight to the closest accessible global servers — and Taipei, geographically and linguistically the closest, became the front line of impact.</p>
+
+    <div class="col-2">
+      <div class="card">
+        <span class="stat">~3M players in months</span>
+        <h3>Capacity overload risk</h3>
+        <p>Existing server clusters were provisioned for the established Taipei playerbase. Concurrent-user peaks risked queue saturation, login storms, and instance instability. Capacity needed to expand <em>and</em> stay stable simultaneously.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Cross-region adjacency</span>
+        <h3>Korea server interaction</h3>
+        <p>Several decisions affected the adjacent Korean server — from matchmaking pools to community-tooling rollout. Any change made in Taipei needed to be visible to and coordinated with the Korea office before it shipped.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Community friction</span>
+        <h3>Cultural &amp; language conflict</h3>
+        <p>Sudden mixing of two large player populations with different language norms, expectations, and dispute patterns created chat-channel toxicity, in-game griefing reports, and forum flame wars — all of which ate into CSAT and increased ticket volume.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Cheat-ring exposure</span>
+        <h3>Anti-cheat resurgence</h3>
+        <p>The migrating cohort brought with it a more developed cheating ecosystem (third-party tools, RMT, account-sharing). Detection thresholds calibrated for the original playerbase were no longer fit for purpose — false negatives surged within weeks.</p>
+      </div>
+      <div class="card">
+        <span class="stat">PR sensitivity</span>
+        <h3>Partnership-termination optics</h3>
+        <p>Every operational decision — bans, channel splits, server-name choices, official statements — sat against an active external news cycle on the partnership wind-down. External comms needed alignment between Live Ops, HQ Communications, PR, and regional leadership before going public.</p>
+      </div>
+      <div class="card">
+        <span class="stat">Dev-team queue</span>
+        <h3>Real-time content &amp; infra demands</h3>
+        <p>HQ engineering was already on a planned roadmap. Surge response required out-of-cycle server provisioning, ticket-tooling adjustments, and content/data updates — pulled in alongside scheduled work without breaking quarterly OKRs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <h2><span class="num">03</span>My Role</h2>
+    <p class="lede">As Strike Team Lead under Live Operations, I owned end-to-end coordination of the surge response — the connective tissue between four stakeholder groups across three offices. The mandate was simple, the execution wasn't: hold service level, hold the line on community health, and ship every fix without violating the cross-region governance every team cared about.</p>
+
+    <ul class="bullets">
+      <li><strong>Operational mandate:</strong> sustain 75%+ service level, zero major outages, weekly &gt; 90% SLA on inbound CS volume</li>
+      <li><strong>Decision rights:</strong> single point of accountability for Taipei-led operational decisions; escalation path to HQ for anything cross-region</li>
+      <li><strong>Cadence ownership:</strong> daily Taipei standup, weekly cross-office sync, real-time incident bridge during peaks</li>
+      <li><strong>Comms ownership:</strong> all outbound regional communication staged through me before HQ PR sign-off, ensuring local cultural fit and operational accuracy</li>
+      <li><strong>Risk register:</strong> maintained the rolling list of capacity, community, cheat, and PR risks with mitigation owners and trigger conditions</li>
+    </ul>
+
+    <div class="pull">"In a strike team, the leader's real job isn't to be the smartest person in the room — it's to make sure the smartest people in five different rooms are talking to each other before the wrong decision gets shipped."</div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="container">
+    <h2><span class="num">04</span>Team Structure</h2>
+    <p class="lede">Four stakeholder groups, four different reasons for being at the table. The strike team's job was to keep them aligned in real-time without any one group feeling overruled.</p>
+
+    <div class="org">
+      <div class="org-row">
+        <div class="label-col">
+          <strong>Taipei Office Leadership</strong>
+          <div class="sub">CS · Live Ops · Regional GM</div>
+        </div>
+        <div class="desc-col">
+          <h4>Why at the table</h4>
+          <p>Every operational decision — server provisioning, channel splits, comms tone, ban-wave timing — landed first on the Taipei team. They bore the daily reality of what we shipped. Their input wasn't optional; it was the calibration loop for everything else.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="label-col">
+          <strong>Korea Office Leadership</strong>
+          <div class="sub">KR Live Ops · KR CS</div>
+        </div>
+        <div class="desc-col">
+          <h4>Why at the table</h4>
+          <p>Decisions about matchmaking pools, anti-cheat coverage, and tooling rollouts had cross-region effects on the Korean server. Korea's leadership joined the weekly sync and any incident bridge where their region was implicated — preventing the kind of "we shipped, sorry didn't tell you" failure that erodes regional trust.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="label-col">
+          <strong>HQ Community / PR / IT Leads</strong>
+          <div class="sub">Real-time crisis &amp; comms</div>
+        </div>
+        <div class="desc-col">
+          <h4>Why at the table</h4>
+          <p>Community Lead handled forum and social-channel sentiment; PR Lead owned external statements and political-sensitivity review; IT Lead handled outage triage and incident escalation. Together they were the real-time crisis cell — and the reason a Taipei-only decision never went out without HQ alignment.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="label-col">
+          <strong>HQ Development Team Lead</strong>
+          <div class="sub">Engineering · Content · Infra</div>
+        </div>
+        <div class="desc-col">
+          <h4>Why at the table</h4>
+          <p>Real-time content adjustments, data expansion, and out-of-cycle server provisioning all routed through HQ Engineering. The Dev Lead helped sequence emergency work alongside the existing roadmap — converting "we need it now" into "here's the realistic landing date" without dropping either commitment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="response">
+  <div class="container">
+    <h2><span class="num">05</span>Five-Pillar Response Plan</h2>
+    <p class="lede">Splitting the response into five parallel workstreams gave each stakeholder group a clear lane while still holding the whole picture together. Each pillar had a named owner, a measurable target, and a daily-update cadence into the strike-team standup.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">PILLAR 01</span>
+        <h3>Server capacity expansion</h3>
+        <p>Provision new instances and shards ahead of demand, not in response to it.</p>
+        <ul>
+          <li>Forecast concurrent-user peaks by region and time-zone, refreshed daily</li>
+          <li>Coordinate with HQ Engineering to expedite hardware allocation outside normal sprint</li>
+          <li>Stand up overflow shards before saturation triggered queues</li>
+          <li>Real-time monitoring with explicit thresholds for spin-up decisions</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">PILLAR 02</span>
+        <h3>Player distribution &amp; conflict reduction</h3>
+        <p>Channel and queue design that reduces high-friction encounters.</p>
+        <ul>
+          <li>Region-aware matchmaking pools to soften early-week mixing pressure</li>
+          <li>Tiered queue management during peak hours to prevent login storms</li>
+          <li>In-game channel splits aligned with regional language defaults</li>
+          <li>Clear migration paths for players seeking specific play styles</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">PILLAR 03</span>
+        <h3>Community channel separation</h3>
+        <p>Reduce flashpoints in forums, chat, and social channels without erasing voices.</p>
+        <ul>
+          <li>Dedicated language-specific forum sub-categories with localized moderators</li>
+          <li>Scaled moderator coverage across time zones (Taipei + Korea + HQ rotation)</li>
+          <li>Faster takedown SLAs for harassment and political-flashpoint content</li>
+          <li>Clear escalation path for community managers to PR when content turned external</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">PILLAR 04</span>
+        <h3>Anti-cheat enforcement &amp; tooling</h3>
+        <p>Recalibrate detection for the new attack surface and ship bans faster.</p>
+        <ul>
+          <li>Updated detection thresholds informed by the new cohort's tooling patterns</li>
+          <li>Coordinated ban-wave timing with PR to manage external messaging</li>
+          <li>RMT and account-sharing investigation lanes prioritized within CS triage</li>
+          <li>Cross-region intelligence sharing with Korea team on detected toolkits</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="num">PILLAR 05</span>
+        <h3>Official communication channels</h3>
+        <p>Faster, clearer, more visible from official channels — so rumor cycles lost oxygen.</p>
+        <ul>
+          <li>Daily official updates during peak weeks (status page + community post)</li>
+          <li>Direct CS-to-community escalation lane for high-visibility issues</li>
+          <li>Pre-approved language packs for common operational announcements</li>
+          <li>Joint statements coordinated between regional leadership and HQ PR</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2><span class="num">06</span>Communication Cadence</h2>
+    <p class="lede">Five pillars times four stakeholder groups doesn't survive on goodwill. We ran an explicit cadence that made silence impossible — every group either heard from the strike team daily or had a standing forum to surface issues.</p>
+
+    <div class="cadence">
+      <div class="beat">
+        <div class="when">Daily · 30 min</div>
+        <strong>Taipei standup</strong>
+        <p>CS, Live Ops, regional moderators. Surface incidents, set the day's priorities, agree on escalations.</p>
+      </div>
+      <div class="beat">
+        <div class="when">Weekly · 60 min</div>
+        <strong>Cross-office sync</strong>
+        <p>Taipei + Korea + HQ Community/PR/IT/Dev. Risk register review, decisions log, sign-off on the next week's outbound comms.</p>
+      </div>
+      <div class="beat">
+        <div class="when">Bi-weekly</div>
+        <strong>Executive review</strong>
+        <p>Capacity trajectory, SLA performance, top-three risks with mitigation status. Escalation lane for resourcing decisions.</p>
+      </div>
+      <div class="beat">
+        <div class="when">Always-on</div>
+        <strong>Real-time incident bridge</strong>
+        <p>Cross-office channel for live incidents. Severity-tagged; predictable response time per severity level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes">
+  <div class="container">
+    <h2><span class="num">07</span>Outcomes &amp; Lasting Impact</h2>
+    <p class="lede">Quantitative targets met, but the more durable wins were structural — patterns and playbooks the company kept using long after the surge subsided.</p>
+
+    <div class="col-2">
+      <div class="card">
+        <h3>Service level held</h3>
+        <p>Service level remained at <strong>75%+</strong> across the surge window. Login queues were managed without major-outage tickets to executive teams. CSAT dipped briefly but returned to baseline before the surge concluded.</p>
+      </div>
+      <div class="card">
+        <h3>Cross-region trust strengthened</h3>
+        <p>The Korea office became a more active, more trusting partner in subsequent regional decisions. The "Taipei ships first, tells Korea later" failure mode that had previously caused friction stopped recurring.</p>
+      </div>
+      <div class="card">
+        <h3>Surge-response playbook</h3>
+        <p>The five-pillar / four-stakeholder structure became a reference template — re-used for later live-event surges, esports tournaments, and the early innings of the next major regional event.</p>
+      </div>
+      <div class="card">
+        <h3>Comms calibration</h3>
+        <p>Pre-approved language packs and the daily-update rhythm became the default cadence for high-visibility regional events afterward. Time from incident → official statement dropped meaningfully.</p>
+      </div>
+    </div>
+
+    <div class="pull">"The headline result was 'service held'. The real result was that four leadership groups across three offices learned how to make decisions together at speed — and kept doing it."</div>
+
+    <h2 style="margin-top: 56px;"><span class="num">08</span>What I Took Away</h2>
+    <ul class="bullets">
+      <li><strong>Speed of decision &gt; perfection of decision</strong> in a real-time crisis. A directionally-correct action in 30 minutes beats the optimal action in 3 days.</li>
+      <li><strong>Cross-region governance is built in calm, not in crisis.</strong> The trust we relied on with the Korea office was deposited months earlier; the surge was when we withdrew it.</li>
+      <li><strong>Explicit RACI &gt; implicit goodwill.</strong> Naming an owner per pillar made every status update legible and every escalation routable.</li>
+      <li><strong>PR alignment must precede operational decisions</strong> when the operation has political exposure — sequencing matters more than speed at that interface.</li>
+      <li><strong>Cadence rituals do the heavy lifting.</strong> The daily standup wasn't theater; it was the artifact that kept five workstreams coherent.</li>
+    </ul>
+
+    <div class="disclaimer">
+      <strong>Note:</strong> This case study describes work delivered during my time as a Project Manager at a global online-gaming organization (specific period: November 2022 – April 2023; broader employment 2017–2025). Specific server identifiers, internal system names, partner names, and proprietary operational data have been anonymized. All headline metrics, structural decisions, and outcomes described are accurate as delivered.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <h3>Want to talk about live ops, surge response, or cross-office program management?</h3>
+    <p>I'm open to fully remote senior PM, Operations, and Strategy roles.</p>
+    <div class="foot-links">
+      <a href="https://roxinch.github.io/project-fuzzy-search/">Project Fuzzy Search →</a>
+      <a href="mailto:roxinch@gmail.com">roxinch@gmail.com</a>
+      <a href="https://www.linkedin.com/in/roxinchang/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/roxinch" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
